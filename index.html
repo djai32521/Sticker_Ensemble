@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스티커 밴드 — 관객 주문대로 악단을 꾸리는 합주 퍼즐</title>
+<meta name="description" content="동물 연주자 스티커를 무대에 붙여 관객의 주문을 맞추고, 공연 중 신호에 맞춰 독주자를 고르는 무료 웹 게임. 악기 12종의 소리는 브라우저에서 바로 합성합니다. 설치와 로그인 없음, 한국어/영어.">
+<link rel="canonical" href="https://djai32521.github.io/Sticker_Ensemble/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스티커 밴드 — 관객 주문대로 악단을 꾸리는 합주 퍼즐">
+<meta property="og:description" content="동물 연주자 스티커를 무대에 붙이고, 관객의 주문을 풀고, 진짜 합주를 들어 보세요.">
+<meta property="og:url" content="https://djai32521.github.io/Sticker_Ensemble/">
+<meta property="og:image" content="https://djai32521.github.io/Sticker_Ensemble/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23305e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='white' stroke='%2323305e' stroke-width='6'/><path d='M40 70V28l32-7v42' fill='none' stroke='%23e8463a' stroke-width='8'/><circle cx='32' cy='70' r='10' fill='%23e8463a'/><circle cx='64' cy='63' r='10' fill='%23e8463a'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jua@5.1.0/index.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"스티커 밴드 (Sticker Ensemble)","url":"https://djai32521.github.io/Sticker_Ensemble/","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":["ko","en"],"genre":"Music puzzle","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"관객의 주문에 맞게 연주자 스티커를 무대에 배치하고 합주를 지휘하는 음악 퍼즐."}
+</script>
+</head>
+<body>
+<header class="top">
+  <button id="homeBtn" class="brand" data-t="appName">스티커 밴드</button>
+  <span id="demoBadge" class="badge" hidden data-t="demoBadge">데모 · AI 응답은 사전 준비된 예시</span>
+  <nav><button id="albumBtn" data-t="album">도감</button><button id="soundBtn" aria-pressed="true"></button><button id="langBtn">EN</button><button id="keyBtn" data-t="apiKey">API 키</button></nav>
+</header>
+
+<main id="game" data-phase="home">
+  <section class="scene" id="scene">
+    <div id="sky" class="sky" aria-hidden="true"></div>
+    <div class="awning" aria-hidden="true"></div>
+    <div class="playbill"><b id="billTitle"></b><span id="billSub"></span></div>
+    <div id="cue" class="cue" role="status" hidden><strong id="cueText"></strong><i><u id="cueBar"></u></i></div>
+    <div id="seats" class="seats"></div>
+    <div id="crowd" class="crowd"></div>
+    <div class="song" id="song" hidden><u id="songBar"></u></div>
+  </section>
+
+  <section class="sheet" id="sheet">
+    <div class="sheetHead"><div class="vol"><span data-t="volume">소리 합계</span><b id="volN">0</b><span id="volDots" class="dots"></span></div><span id="timer" class="timer" hidden></span></div>
+    <div id="tray" class="tray"></div>
+    <div class="acts">
+      <label id="tunePick" hidden><span data-t="tune">곡</span><select id="tuneSel"></select></label>
+      <button id="clearBtn" class="plain" data-t="clear">모두 떼기</button>
+      <button id="playBtn" class="go"></button>
+    </div>
+  </section>
+
+  <section class="home" id="home">
+    <h1 data-t="heroT">주문을 듣고, 악단을 붙이세요</h1>
+    <p data-t="heroP">관객이 원하는 소리에 맞춰 동물 연주자 스티커를 무대에 붙입니다. 공연이 시작되면 신호에 맞는 연주자를 눌러 독주를 시키세요.</p>
+    <button id="startBtn" class="go big"></button>
+    <ol id="tour" class="tour"></ol>
+    <div class="more"><button id="encoreBtn"><b data-t="encore">앙코르 투어</b><small id="encoreInfo"></small></button><button id="freeBtn"><b data-t="free">자유 무대</b><small data-t="freeP">곡과 연주자를 마음대로</small></button><button id="aiBtn"><b data-t="ai">AI 신곡 공연</b><small data-t="aiP">주제를 적으면 Gemini가 작곡</small></button></div>
+  </section>
+</main>
+
+<aside id="ad-slot" hidden></aside>
+<footer><span data-t="foot">기록과 API 키는 이 브라우저에만 저장됩니다. 키는 Google Gemini API를 부를 때만 쓰입니다.</span> <a href="https://github.com/djai32521/Sticker_Ensemble">GitHub</a></footer>
+
+<dialog id="resDlg"><h2 id="resT"></h2><div id="resStars" class="stars"></div><ul id="resList"></ul><p id="resScore" class="score"></p><div id="resNew" class="newcomer" hidden></div><div class="row"><button id="resAgain" class="plain"></button><button id="resNext" class="go"></button></div></dialog>
+<dialog id="albumDlg"><div class="dh"><h2 data-t="album">도감</h2><button class="x" data-close data-t="close">닫기</button></div><p id="albumN"></p><div id="albumGrid" class="album"></div></dialog>
+<dialog id="aiDlg"><form method="dialog" id="aiForm"><div class="dh"><h2 data-t="ai">AI 신곡 공연</h2><button type="button" class="x" data-close data-t="close">닫기</button></div><p data-t="aiHelp">주제를 적으면 Gemini가 네 마디 가락과 화음, 공연 제목을 만들고, 게임이 풀 수 있는 주문을 붙입니다.</p><input id="aiIn" maxlength="60" data-ph="aiPh"><p id="aiNote" class="note"></p><div class="row"><button type="button" id="aiSample" class="plain" data-t="aiSample">준비된 예시 곡</button><button id="aiGo" class="go" data-t="aiGo">작곡 맡기기</button></div></form></dialog>
+<dialog id="keyDlg"><form method="dialog" id="keyForm"><div class="dh"><h2 data-t="keyT">Gemini API 키</h2><button type="button" class="x" data-close data-t="close">닫기</button></div><p data-t="keyP">Google AI Studio(aistudio.google.com)의 Get API key에서 발급합니다. 키가 없어도 공연은 모두 할 수 있고, AI 신곡에만 필요합니다.</p><label>API key<input id="keyIn" type="password" autocomplete="off"></label><label><span data-t="model">모델</span><select id="modelSel"><option value="gemini-4-neon">gemini-4-neon</option><option value="gemini-4-carbon">gemini-4-carbon</option><option value="gemini-helium">gemini-helium</option><option value="custom" data-t="custom">직접 입력</option></select></label><input id="modelIn" placeholder="model id" hidden><div class="row"><button type="button" id="keyDel" class="plain" data-t="del">키 지우기</button><button class="go" data-t="save">저장</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="i18n.js"></script><script src="band.js"></script><script src="rules.js"></script><script src="audio.js"></script><script src="app.js"></script>
+</body>
+</html>
